@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>
+        traininf
+    </title>
+</head>
+<body>
+    <style>
+        .grnd_cont{
+            display: flex;
+            justify-content: center;
+        }
+        .cont{
+
+            display: grid;
+
+            grid-template-columns:repeat(3, 1fr);
+
+
+            background: lightcyan;
+            height: 500px;
+            width: 500px;
+        }
+        .pads{
+            background: white;
+            border: 2px solid;
+            height: 165px;
+            width: 165px;
+        }
+        .un{
+            font-size: 400px;
+        }
+    </style>
+    <div class="grnd_cont">
+        <div class="cont">
+            <div class="pads" id="0"></div>
+            <div class="pads" id="1"></div>
+            <div class="pads" id="2"></div>
+            <div class="pads" id="3"></div>
+            <div class="pads" id="4"></div>
+            <div class="pads" id="5"></div>
+            <div class="pads" id="6"></div>
+            <div class="pads" id="7"></div>
+            <div class="pads" id="8"></div>
+        </div>
+    </div>
+
+    <script>
+        let myDiv = document.getElementsByClassName('pads')
+
+        for (let i=0;i<myDiv.length;i++){
+            myDiv[i].addEventListener('click',somefunc);
+        }
+
+        let g=0
+        function somefunc(ev){
+            let elclick = document.getElementById(ev.target.id);
+            g++
+
+            if (g%2==0){
+                elclick.dataset.status = 'o'
+                myDiv[ev.target.id].insertAdjacentHTML('beforeend',
+                    '<img src="https://www.clipartmax.com/png/full/43-431990_road-sign-template-tic-tac-toe-o.png" alt="O" style="width: 100%; height: 100%; display: block; object-fit: contain;">'
+                );
+            }else{
+                elclick.dataset.status = 'x'
+                myDiv[ev.target.id].insertAdjacentHTML('beforeend',
+                    '<img src="https://p7.hiclipart.com/preview/482/392/4/tic-tac-toe-oxo-holiday-tic-tac-toe-game-blue-cross.jpg" alt="X" style="width: 100%; height: 100%; display: block; object-fit: contain;">'
+                );
+            }
+            //console.log(ev.target.id,g)
+            console.log(whowins())
+        }
+
+
+
+        function whowins(){
+
+            function doit(f,arb){
+                let found = []
+                for (let i of f){
+                    for (let n of arb){
+                        if (i == n){
+                            found.push(n)
+                        }
+                    }
+                }
+                if (found.length === f.length){
+                    return ('won')
+                }
+            }
+
+            let mainDiv = document.getElementsByClassName('pads');
+
+            let winmove=[
+                [0,1,2],
+                [3,4,5],
+                [6,7,8],
+                [0,3,6],
+                [1,4,7],
+                [2,5,8],
+                [0,4,8],
+                [2,4,6]
+            ]
+
+            console.log('-------------------starter')
+
+
+            let x_box =[]
+            let y_box = []
+            for (let i=0;i<mainDiv.length;i++){
+                
+                if (mainDiv[i].dataset.status){
+                    //console.log(mainDiv[i].id,mainDiv[i].dataset.status);
+
+                    if (mainDiv[i].dataset.status == 'x'){
+                        x_box.push(mainDiv[i].id)
+                    }
+                    if (mainDiv[i].dataset.status == 'o'){
+                        y_box.push(mainDiv[i].id)
+                    }
+                }
+            }
+
+            for (let wins of winmove){
+                if (doit(wins,x_box) == 'won'){
+                    alert('x won')
+                    exit()
+                }
+                else if(doit(wins,y_box) == 'won'){
+                    alert('y won')
+                    exit()
+                }
+            }
+            console.log(x_box)
+            console.log(y_box)
+        }
+    </script>
+</body>
+</html>
